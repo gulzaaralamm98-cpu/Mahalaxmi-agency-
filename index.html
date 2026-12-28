@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalaxmi Agency — Agarbatti, Dhoop &amp; Pooja Samagri | महालक्ष्मी एजेंसी</title>
+<meta name="description" content="Mahalaxmi Agency — agarbatti, dhoop, havan samagri aur pooja essentials. Shuddh, asli pooja samagri ek hi jagah. WhatsApp par order karein.">
+<meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff8ec'/%3E%3Cpath d='M32 46 C22 38 26 26 32 16 C38 26 42 38 32 46 Z' fill='%23c2410c'/%3E%3Cpath d='M14 48 Q32 62 50 48 Q32 54 14 48 Z' fill='%23c2410c'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fff8ec; --bg2:#fffdf7; --panel:#ffffff;
+    --gold:#d98c12; --gold-l:#b45309; --gold-d:#8a5a00;
+    --text:#2a1a0c; --muted:#7a5a2a; --line:rgba(200,140,40,.30);
+    --serif:"Noto Serif Devanagari","Noto Serif",Georgia,"Times New Roman",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif); background:var(--bg); color:var(--text);
+    line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255,170,60,.30), transparent 70%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,120,60,.18), transparent 70%),
+      linear-gradient(180deg,#fffaf0 0%, #fff5e3 50%, #ffefd6 100%);
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.3;
+    background-image:radial-gradient(rgba(200,120,20,.10) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  main,header,footer{position:relative; z-index:1}
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block}
+  button{font:inherit; cursor:pointer}
+
+  .gold{
+    background:linear-gradient(180deg,#e8590c 0%,#e07a1f 30%,#b45309 58%,#7c2d12 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .wrap{width:min(1120px,92vw); margin-inline:auto}
+  .kicker{font-size:13px; letter-spacing:.32em; color:var(--muted); text-transform:uppercase}
+  .rule{display:flex; align-items:center; justify-content:center; gap:14px; margin:14px 0 6px}
+  .rule i{flex:0 1 180px; height:1px; background:linear-gradient(90deg,transparent,#d98c12 45%,#f5b642 50%,#d98c12 55%,transparent)}
+  .rule span{color:#d98c12; font-size:13px}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,236,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .logo{display:flex; align-items:center; gap:10px; font-size:19px; letter-spacing:.16em; font-weight:700}
+  .logo small{display:block; font-size:10px; letter-spacing:.28em; color:var(--muted); font-weight:400}
+  .logo-mark{width:34px; height:34px; flex:none}
+  .nav-links{display:flex; gap:26px; font-size:14px; letter-spacing:.12em; text-transform:uppercase}
+  .nav-links a{color:var(--muted); transition:color .25s}
+  .nav-links a:hover{color:var(--gold-l)}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px;
+    border:1px solid var(--gold); color:#fff; font-size:13px; letter-spacing:.12em; font-weight:700;
+    background:linear-gradient(135deg,#f5b642,#e07a1f 55%,#c2410c);
+  }
+  .menu-btn{display:none; background:none; border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--gold-l)}
+  @media (max-width:820px){
+    .logo{font-size:13px; letter-spacing:.05em; gap:8px}
+    .logo small{font-size:9px; letter-spacing:.14em}
+    .logo-mark{width:28px; height:28px; flex:none}
+    .nav-links{position:fixed; inset:64px 0 auto 0; flex-direction:column; gap:0;
+      background:rgba(255,248,236,.98); border-bottom:1px solid var(--line);
+      transform:translateY(-120%); transition:transform .3s ease; padding:8px 0}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{padding:14px 22px; border-bottom:1px solid rgba(200,140,40,.18)}
+    .menu-btn{display:block}
+    .nav-cta .wa-full{display:none}
+    .nav-cta{padding:10px 14px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding:56px 0 64px; text-align:center; overflow:hidden}
+  .hero .ring{
+    position:absolute; left:50%; top:50%; width:min(760px,120vw); aspect-ratio:1; z-index:-1;
+    transform:translate(-50%,-50%); opacity:.4; pointer-events:none;
+  }
+  .hero .ring svg{width:100%; height:100%}
+  .hero .om{font-size:15px; letter-spacing:.28em; color:#b45309}
+  .hero h1{font-size:clamp(46px,11.5vw,104px); line-height:1.02; letter-spacing:.06em; font-weight:700; margin-top:6px}
+  .hero .agency{font-size:clamp(22px,5.2vw,44px); letter-spacing:.42em; padding-left:.42em; margin-top:4px}
+  .hero .hi{font-size:clamp(22px,5vw,40px); margin-top:10px; font-weight:700}
+  .hero .tag{margin-top:18px; font-size:clamp(13px,2.6vw,17px); letter-spacing:.34em; color:#9a6a10; text-transform:uppercase}
+  .hero .tag-hi{font-size:clamp(14px,3vw,18px); color:var(--muted); margin-top:2px}
+  .hero-art{width:min(300px,72vw); margin:10px auto 0; position:relative}
+  .hero-art svg{width:100%; height:auto}
+  .flame{transform-origin:50% 100%; animation:flick 2.2s ease-in-out infinite alternate}
+  @keyframes flick{from{transform:scaleY(1) scaleX(1); opacity:.95} to{transform:scaleY(1.06) scaleX(.96); opacity:1}}
+  .hero-btns{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:22px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:999px;
+    font-size:15px; letter-spacing:.1em; font-weight:700; border:1px solid var(--gold);
+    transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(224,122,31,.30)}
+  .btn-gold{background:linear-gradient(135deg,#f5b642,#e07a1f 55%,#c2410c); color:#fff}
+  .btn-ghost{color:var(--gold-l); background:rgba(224,122,31,.10)}
+  .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:26px 44px; margin-top:34px}
+  .stat b{display:block; font-size:28px}
+  .stat span{font-size:12px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase}
+
+  /* ---------- section ---------- */
+  section{padding:64px 0}
+  .sec-head{text-align:center; margin-bottom:36px}
+  .sec-head h2{font-size:clamp(28px,6vw,46px); letter-spacing:.06em; font-weight:700}
+  .sec-head p{color:var(--muted); font-size:15px; margin-top:6px}
+
+  /* categories */
+  .cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px}
+  .cat{
+    position:relative; padding:26px 18px; text-align:center; border:1px solid var(--line); border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,190,90,.22),rgba(255,255,255,.75));
+    transition:transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .cat:hover{transform:translateY(-4px); border-color:var(--gold); box-shadow:0 14px 34px rgba(180,100,20,.20)}
+  .cat .ic{width:44px; height:44px; margin:0 auto 12px}
+  .cat h3{font-size:19px; letter-spacing:.04em; color:var(--gold-l)}
+  .cat p{font-size:14px; color:var(--muted); margin-top:2px}
+  .cat .cnt{position:absolute; top:10px; right:12px; font-size:11px; letter-spacing:.14em; color:var(--gold-d)}
+
+  /* products */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:26px}
+  .chip{
+    padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:transparent;
+    color:var(--muted); font-size:13px; letter-spacing:.08em; transition:all .25s;
+  }
+  .chip.active,.chip:hover{color:#fff; border-color:var(--gold); background:linear-gradient(135deg,#f5b642,#e07a1f)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px}
+  .card{
+    position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg,#ffffff,#fff7e8);
+    padding:22px 18px 18px; text-align:center;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .card:hover{border-color:var(--gold); box-shadow:0 18px 40px rgba(180,100,20,.22)}
+  .card .glow{position:absolute; inset:-40% -20% auto; height:70%; background:radial-gradient(ellipse at center, rgba(255,170,60,.28), transparent 70%); pointer-events:none}
+  .card .thumb{
+    width:74px; height:74px; margin:0 auto 12px; border-radius:50%;
+    border:1px solid var(--line); display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 35%, rgba(255,190,90,.34), transparent 70%);
+  }
+  .card .thumb svg{width:38px; height:38px}
+  .card h3{font-size:17px; letter-spacing:.03em; color:var(--gold-l); line-height:1.3}
+  .card .hi-name{font-size:14px; color:var(--muted); margin-top:2px}
+  .card .cat-tag{display:inline-block; margin-top:10px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-d)}
+  .card .wa{
+    margin-top:14px; display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%;
+    padding:10px 12px; border-radius:999px; border:1px solid var(--line); color:var(--gold-l);
+    font-size:13px; letter-spacing:.06em; background:rgba(224,122,31,.08); transition:all .25s;
+  }
+  .card .wa:hover{background:linear-gradient(135deg,#f5b642,#e07a1f); color:#fff; border-color:var(--gold)}
+
+  /* why */
+  .why{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px}
+  .why .item{border:1px solid var(--line); border-radius:14px; padding:22px 20px; background:rgba(255,190,90,.14)}
+  .why h3{font-size:18px; color:var(--gold-l)}
+  .why p{font-size:14px; color:var(--muted); margin-top:6px}
+
+  /* contact */
+  .contact-box{
+    border:1px solid var(--line); border-radius:18px; padding:30px 26px;
+    background:linear-gradient(180deg,rgba(255,190,90,.18),rgba(255,255,255,.72));
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  }
+  .contact-box h3{font-size:20px; color:var(--gold-l); letter-spacing:.06em}
+  .contact-box p{font-size:14px; color:var(--muted); margin-top:4px}
+  .info-list{list-style:none; margin-top:14px; display:grid; gap:14px}
+  .info-list li b{display:block; font-size:11px; letter-spacing:.2em; color:var(--gold-d); text-transform:uppercase}
+  .info-list li span{font-size:16px; color:var(--text)}
+  .order-form{display:grid; gap:12px}
+  .order-form input,.order-form select,.order-form textarea{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+    background:#fffdf7; color:var(--text); font-family:inherit; font-size:15px;
+  }
+  .order-form textarea{min-height:86px; resize:vertical}
+  .order-form label{font-size:12px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase}
+  @media (max-width:760px){ .contact-box{grid-template-columns:1fr} }
+
+  footer{border-top:1px solid var(--line); padding:26px 0 90px; text-align:center}
+  footer .fbrand{font-size:18px; letter-spacing:.24em}
+  footer p{font-size:12px; color:var(--muted); margin-top:6px}
+  .stamp{font-size:11px; color:#a08a5a; margin-top:10px; letter-spacing:.1em}
+
+  /* floating whatsapp */
+  .wa-float{
+    position:fixed; right:16px; bottom:16px; z-index:60;
+    width:54px; height:54px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,#f5b642,#e07a1f 55%,#c2410c); color:#fff;
+    box-shadow:0 10px 26px rgba(180,100,20,.35); transition:transform .25s;
+  }
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:26px; height:26px}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); z-index:70;
+    background:#fffdf7; border:1px solid var(--gold); color:var(--text);
+    padding:12px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none;
+    transition:opacity .3s, transform .3s; max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:600px){
+    .cats{grid-template-columns:repeat(2,1fr); gap:12px}
+    .cat{padding:18px 10px}
+    .cat h3{font-size:16px}
+    .grid{grid-template-columns:repeat(2,1fr); gap:12px}
+    .card{padding:16px 10px 12px}
+    .card .thumb{width:56px; height:56px; margin-bottom:8px}
+    .card .thumb svg{width:30px; height:30px}
+    .card h3{font-size:14px}
+    .card .hi-name{font-size:12px}
+    .card .cat-tag{font-size:10px; margin-top:6px}
+    .card .wa{font-size:11px; padding:8px 6px; margin-top:10px}
+    section{padding:44px 0}
+    .contact-box{padding:22px 16px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    .reveal{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Mahalaxmi Agency home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#c2410c" stroke-width="1.4" opacity=".8"/>
+        <path d="M32 44 C23 37 27 27 32 18 C37 27 41 37 32 44 Z" fill="#c2410c"/>
+        <path d="M16 46 Q32 58 48 46 Q32 52 16 46 Z" fill="#e07a1f" opacity=".9"/>
+      </svg>
+      <span>MAHALAXMI AGENCY<small>महालक्ष्मी एजेंसी</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <a class="nav-cta" href="#" data-wa><span class="wa-full">WhatsApp </span>Order</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 600 600" fill="none" stroke="#d98c12">
+        <circle cx="300" cy="300" r="296" stroke-width="1" opacity=".5"/>
+        <circle cx="300" cy="300" r="280" stroke-width="1" opacity=".35"/>
+        <circle cx="300" cy="300" r="200" stroke-width="1" stroke-dasharray="2 14" opacity=".55"/>
+        <circle cx="300" cy="300" r="150" stroke-width="1" opacity=".25"/>
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <div class="om">॥ श्री गणेशाय नमः ॥</div>
+      <div class="rule"><i></i><span>✦</span><i></i></div>
+
+      <h1 class="gold">MAHALAXMI</h1>
+      <div class="agency gold">AGENCY</div>
+      <div class="hi gold">महालक्ष्मी एजेंसी</div>
+
+      <div class="tag">Agarbatti · Dhoop · Pooja Samagri</div>
+      <div class="tag-hi">अगरबत्ती · धूप · पूजा सामग्री</div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 250" fill="none">
+          <defs>
+            <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f5b642"/><stop offset=".5" stop-color="#e07a1f"/><stop offset="1" stop-color="#a8420f"/>
+            </linearGradient>
+            <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd66b"/><stop offset="1" stop-color="#e07a1f"/>
+            </linearGradient>
+            <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffb347" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="260" cy="150" rx="210" ry="120" fill="url(#halo)" opacity=".5"/>
+          <g stroke="url(#gd)" stroke-width="3.2" stroke-linecap="round">
+            <line x1="118" y1="212" x2="150" y2="86"/>
+            <line x1="160" y1="212" x2="178" y2="66"/>
+            <line x1="360" y1="212" x2="342" y2="66"/>
+            <line x1="402" y1="212" x2="370" y2="86"/>
+          </g>
+          <circle cx="150" cy="84" r="4" fill="#e8590c"/><circle cx="178" cy="64" r="4" fill="#e8590c"/>
+          <circle cx="342" cy="64" r="4" fill="#e8590c"/><circle cx="370" cy="84" r="4" fill="#e8590c"/>
+          <g stroke="#c98a4a" stroke-width="2.2" opacity=".55" stroke-linecap="round">
+            <path d="M150 76 C136 62 166 56 150 40"/>
+            <path d="M178 56 C164 42 194 36 178 20"/>
+            <path d="M342 56 C328 42 358 36 342 20"/>
+            <path d="M370 76 C356 62 386 56 370 40"/>
+          </g>
+          <path d="M186 200 Q260 262 334 200 Q260 222 186 200 Z" stroke="url(#gd)" stroke-width="3"/>
+          <path d="M206 204 Q260 238 314 204" stroke="#e07a1f" stroke-width="1.6" opacity=".85"/>
+          <ellipse cx="260" cy="200" rx="74" ry="6" fill="#e07a1f" opacity=".28"/>
+          <path class="flame" d="M260 200 C236 178 248 150 260 130 C272 150 284 178 260 200 Z" fill="url(#gl)"/>
+          <path class="flame" d="M260 196 C248 182 254 164 260 152 C266 164 272 182 260 196 Z" fill="#fff6cf"/>
+        </svg>
+      </div>
+
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#" data-wa>WhatsApp par order karein</a>
+        <a class="btn btn-ghost" href="#categories">Categories dekhein</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b class="gold">29+</b><span>Products</span></div>
+        <div class="stat"><b class="gold">5</b><span>Categories</span></div>
+        <div class="stat"><b class="gold">100%</b><span>Shuddh Samagri</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Hamari Categories</div>
+        <h2 class="gold">Sabhi Pooja Samagri</h2>
+        <p>एक ही जगह — शुद्ध और असली</p>
+        <div class="rule"><i></i><span>✦</span><i></i></div>
+      </div>
+
+      <div class="cats" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Our Collection</div>
+        <h2 class="gold">Products</h2>
+        <p>Daam jaanne ke liye WhatsApp karein</p>
+        <div class="rule"><i></i><span>✦</span><i></i></div>
+      </div>
+
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Why Mahalaxmi Agency</div>
+        <h2 class="gold">Hamari Pehchaan</h2>
+      </div>
+      <div class="why">
+        <div class="item reveal"><h3>Shuddh Samagri</h3><p>Har product asli aur shuddh — puja ke liye behtareen.</p></div>
+        <div class="item reveal"><h3>Pura Collection</h3><p>Agarbatti se havan samagri tak, sab kuch ek hi jagah.</p></div>
+        <div class="item reveal"><h3>WhatsApp Order</h3><p>Ghar baithe order karein — jaldi aur aasan.</p></div>
+        <div class="item reveal"><h3>Sahi Daam</h3><p>Seedhe dukaan se, beech me koi dalal nahi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Contact</div>
+        <h2 class="gold">Sampark Karein</h2>
+        <div class="rule"><i></i><span>✦</span><i></i></div>
+      </div>
+
+      <div class="contact-box reveal">
+        <div>
+          <h3>Mahalaxmi Agency</h3>
+          <p>अगरबत्ती · धूप · पूजा सामग्री</p>
+          <ul class="info-list">
+            <li><b>WhatsApp / Call</b><span id="infoPhone">+91 __________</span></li>
+            <li><b>Address · पता</b><span id="infoAddress">Aapka pata yahan</span></li>
+            <li><b>Samay · Timing</b><span id="infoHours">Subah __ se raat __ tak</span></li>
+          </ul>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <h3>Order / Enquiry</h3>
+          <label for="fname">Naam</label>
+          <input id="fname" name="name" type="text" placeholder="Aapka naam" required>
+          <label for="fitem">Kya chahiye</label>
+          <select id="fitem" name="item"></select>
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" placeholder="Quantity ya koi sawal"></textarea>
+          <button class="btn btn-gold" type="submit" style="justify-content:center">WhatsApp par bhejein</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand gold">MAHALAXMI AGENCY</div>
+    <p>Agarbatti · Dhoop · Pooja Samagri — महालक्ष्मी एजेंसी</p>
+    <p class="stamp" id="stamp">v1.0 · 28-12-2026</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3s1 2.6 1.1 2.8c.1.2 1.9 3 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- CONFIG: apni asli details yahan bharo ---------- */
+const CONFIG = {
+  whatsapp: "",            // jaise "919876543210" (country code ke saath, + nahi)
+  phone: "",               // jaise "+91 98765 43210"
+  address: "",             // jaise "Main Market, Araria, Bihar"
+  hours: ""                // jaise "Subah 8 se raat 9 tak"
+};
+
+/* ---------- data ---------- */
+const CATEGORIES = [
+  { id:"agarbatti", en:"Agarbatti", hi:"अगरबत्ती", icon:"sticks" },
+  { id:"dhoop",     en:"Dhoop & Cones", hi:"धूप व कोन", icon:"cone" },
+  { id:"havan",     en:"Havan Samagri", hi:"हवन सामग्री", icon:"fire" },
+  { id:"pooja",     en:"Pooja Essentials", hi:"पूजा सामग्री", icon:"diya" },
+  { id:"holders",   en:"Holders & Accessories", hi:"होल्डर व एक्सेसरीज़", icon:"holder" }
+];
+
+const PRODUCTS = [
+  // Agarbatti (6)
+  { n:"Chandan Agarbatti", h:"चंदन अगरबत्ती", c:"agarbatti" },
+  { n:"Gulab Agarbatti", h:"गुलाब अगरबत्ती", c:"agarbatti" },
+  { n:"Mogra Agarbatti", h:"मोगरा अगरबत्ती", c:"agarbatti" },
+  { n:"Loban Agarbatti", h:"लोबान अगरबत्ती", c:"agarbatti" },
+  { n:"Guggul Agarbatti", h:"गुग्गुल अगरबत्ती", c:"agarbatti" },
+  { n:"Sandal Premium Sticks", h:"प्रीमियम चंदन स्टिक", c:"agarbatti" },
+  // Dhoop & Cones (6)
+  { n:"Guggul Dhoop Sticks", h:"गुग्गुल धूप स्टिक", c:"dhoop" },
+  { n:"Chandan Dhoop Cones", h:"चंदन धूप कोन", c:"dhoop" },
+  { n:"Rose Dhoop Cones", h:"गुलाब धूप कोन", c:"dhoop" },
+  { n:"Loban Dhoop", h:"लोबान धूप", c:"dhoop" },
+  { n:"Mogra Dhoop Cones", h:"मोगरा धूप कोन", c:"dhoop" },
+  { n:"Sandal Dhoop Sticks", h:"चंदन धूप स्टिक", c:"dhoop" },
+  // Havan Samagri (6)
+  { n:"Havan Samagri Mix", h:"हवन सामग्री", c:"havan" },
+  { n:"Havan Kapoor", h:"हवन कपूर", c:"havan" },
+  { n:"Havan Ghee Batti", h:"हवन घी बत्ती", c:"havan" },
+  { n:"Guggul Havan Dhoop", h:"गुग्गुल हवन धूप", c:"havan" },
+  { n:"Navgrah Havan Samagri", h:"नवग्रह हवन सामग्री", c:"havan" },
+  { n:"Panchmeva Havan Mix", h:"पंचमेवा हवन मिश्रण", c:"havan" },
+  // Pooja Essentials (6)
+  { n:"Pooja Thali Set", h:"पूजा थाली सेट", c:"pooja" },
+  { n:"Kalash", h:"कलश", c:"pooja" },
+  { n:"Pooja Chunri", h:"पूजा चुनरी", c:"pooja" },
+  { n:"Rudraksha Mala", h:"रुद्राक्ष माला", c:"pooja" },
+  { n:"Kumkum & Haldi", h:"कुमकुम व हल्दी", c:"pooja" },
+  { n:"Camphor Tablets", h:"कपूर गोलियाँ", c:"pooja" },
+  // Holders & Accessories (5)
+  { n:"Agarbatti Stand", h:"अगरबत्ती स्टैंड", c:"holders" },
+  { n:"Dhoop Cone Holder", h:"धूप कोन होल्डर", c:"holders" },
+  { n:"Brass Diya", h:"पीतल दीया", c:"holders" },
+  { n:"Aarti Thali", h:"आरती थाली", c:"holders" },
+  { n:"Pooja Chowki", h:"पूजा चौकी", c:"holders" }
+];
+
+/* ---------- tiny icon set ---------- */
+const ICONS = {
+  sticks:'<svg viewBox="0 0 48 48" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M18 40 L22 14"/><path d="M30 40 L26 14"/><circle cx="22" cy="12" r="2" fill="#f5b642" stroke="none"/><circle cx="26" cy="12" r="2" fill="#f5b642" stroke="none"/><path d="M16 40 Q24 46 32 40"/></svg>',
+  cone:'<svg viewBox="0 0 48 48" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M24 12 L34 38 H14 Z"/><path d="M24 8 C22 10 26 12 24 14" opacity=".8"/><path d="M12 42 H36"/></svg>',
+  fire:'<svg viewBox="0 0 48 48" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M24 8 C30 16 36 22 34 30 A10 10 0 0 1 14 30 C12 22 18 18 24 8 Z"/><path d="M24 24 C27 28 29 31 27 35 A5 5 0 0 1 21 35 C19 31 21 28 24 24 Z"/><path d="M12 42 H36"/></svg>',
+  diya:'<svg viewBox="0 0 48 48" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M24 20 C21 24 22 28 24 30 C26 28 27 24 24 20 Z" fill="#f5b642" stroke="none"/><path d="M10 32 Q24 44 38 32 Q24 37 10 32 Z"/><path d="M14 36 Q24 41 34 36" opacity=".7"/></svg>',
+  holder:'<svg viewBox="0 0 48 48" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"><path d="M24 8 V30"/><circle cx="24" cy="7" r="2" fill="#f5b642" stroke="none"/><path d="M14 38 Q24 30 34 38"/><path d="M12 42 H36"/></svg>'
+};
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const waLink = (text) => CONFIG.whatsapp
+  ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text)
+  : "";
+
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function goWA(text){
+  const link = waLink(text);
+  if (link) { window.open(link, "_blank", "noopener"); return; }
+  toast("WhatsApp number jald add hoga — tab tak phone par sampark karein.");
+}
+
+/* ---------- render categories ---------- */
+$("#catGrid").innerHTML = CATEGORIES.map(c => {
+  const cnt = PRODUCTS.filter(p => p.c === c.id).length;
+  return '<article class="cat reveal" data-cat="' + c.id + '" tabindex="0" role="button">' +
+    '<span class="cnt">' + cnt + ' items</span>' +
+    '<div class="ic">' + ICONS[c.icon] + '</div>' +
+    '<h3>' + c.en + '</h3><p>' + c.hi + '</p></article>';
+}).join("");
+
+/* ---------- render filters + products ---------- */
+const filtersEl = $("#filters");
+filtersEl.innerHTML = '<button class="chip active" data-f="all">Sab</button>' +
+  CATEGORIES.map(c => '<button class="chip" data-f="' + c.id + '">' + c.en + '</button>').join("");
+
+const gridEl = $("#productGrid");
+function renderProducts(filter){
+  const list = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.c === filter);
+  gridEl.innerHTML = list.map(p => {
+    const cat = CATEGORIES.find(c => c.id === p.c);
+    return '<article class="card reveal" data-n="' + p.n + '">' +
+      '<div class="glow"></div>' +
+      '<div class="thumb">' + ICONS[cat.icon] + '</div>' +
+      '<h3>' + p.n + '</h3>' +
+      '<div class="hi-name">' + p.h + '</div>' +
+      '<span class="cat-tag">' + cat.en + '</span>' +
+      '<button class="wa" type="button">WhatsApp par order</button>' +
+      '</article>';
+  }).join("");
+  observeReveals();
+  bindCards();
+}
+
+filtersEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filtersEl.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  renderProducts(b.dataset.f);
+});
+
+/* ---------- product card actions + 3D tilt ---------- */
+function bindCards(){
+  gridEl.querySelectorAll(".card").forEach(card => {
+    const btn = card.querySelector(".wa");
+    btn.addEventListener("click", () => goWA("Namaste Mahalaxmi Agency! Mujhe *" + card.dataset.n + "* chahiye. Kripya daam batayein."));
+
+    if (matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "perspective(700px) rotateY(" + (x * 8).toFixed(2) + "deg) rotateX(" + (-y * 8).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    }
+  });
+}
+
+/* ---------- category click -> filter products ---------- */
+$("#catGrid").addEventListener("click", (e) => {
+  const c = e.target.closest(".cat"); if (!c) return;
+  const f = c.dataset.cat;
+  const chip = filtersEl.querySelector('[data-f="' + f + '"]');
+  if (chip) chip.click();
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+});
+
+/* ---------- contact info ---------- */
+function paintInfo(){
+  $("#infoPhone").textContent = CONFIG.phone || "+91 __________";
+  $("#infoAddress").textContent = CONFIG.address || "Aapka pata yahan";
+  $("#infoHours").textContent = CONFIG.hours || "Subah __ se raat __ tak";
+}
+
+/* ---------- order form ---------- */
+const itemSel = $("#fitem");
+itemSel.innerHTML = '<option value="">— select karein —</option>' +
+  PRODUCTS.map(p => '<option value="' + p.n + '">' + p.n + ' — ' + p.h + '</option>').join("") +
+  '<option value="Other">Other / Kuch aur</option>';
+
+$("#orderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#fname").value.trim();
+  const item = $("#fitem").value;
+  const msg = $("#fmsg").value.trim();
+  if (!name || !item){ toast("Naam aur product select karein."); return; }
+  goWA("Namaste Mahalaxmi Agency!\nNaam: " + name + "\nChahiye: " + item + (msg ? "\nMessage: " + msg : ""));
+});
+
+/* ---------- whatsapp buttons ---------- */
+document.querySelectorAll("[data-wa]").forEach(el => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    goWA("Namaste Mahalaxmi Agency! Mujhe pooja samagri order karni hai.");
+  });
+});
+
+/* ---------- reveal on scroll (pauses when off-screen) ---------- */
+let revealObs;
+function observeReveals(){
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
+  if (!revealObs){
+    revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); });
+    }, { threshold: .12 });
+  }
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => revealObs.observe(el));
+}
+
+/* pause flame animation off-screen */
+(function(){
+  const art = document.querySelector(".hero-art");
+  if (!art || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((entries) => {
+    entries.forEach(en => art.classList.toggle("paused", !en.isIntersecting));
+  }).observe(art);
+})();
+const st = document.createElement("style");
+st.textContent = ".paused .flame{animation-play-state:paused}";
+document.head.appendChild(st);
+
+/* ---------- mobile menu ---------- */
+const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+navLinks.addEventListener("click", (e) => {
+  if (e.target.tagName === "A") navLinks.classList.remove("open");
+});
+
+/* ---------- init ---------- */
+paintInfo();
+renderProducts("all");
+observeReveals();
+</script>
+</body>
+</html>
